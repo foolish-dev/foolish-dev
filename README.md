@@ -24,17 +24,17 @@ fine-tuned llms, rust coding agents, and dotfiles that come up from bare metal �
 
 ```console
 foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6 heretic fine-tunes · uncensored
-Janus-35B      lora moe   ~19 gb
-Thanatos-27B   dense      ~17 gb
+Janus-35B-Heretic     lora moe   ~19 gb
+Thanatos-27B-Heretic  dense      ~17 gb
 ```
 
-**[Janus-35B](https://huggingface.co/FoolDev/Janus-35B)** · **[Thanatos-27B](https://huggingface.co/FoolDev/Thanatos-27B)**
+**[Janus-35B-Heretic](https://huggingface.co/FoolDev/Janus-35B-Heretic)** · **[Thanatos-27B-Heretic](https://huggingface.co/FoolDev/Thanatos-27B-Heretic)**
 
 ```sh
 # run janus straight from the hub
-ollama run hf.co/FoolDev/Janus-35B:Q4_K_M
+ollama run hf.co/FoolDev/Janus-35B-Heretic:Q4_K_M
 # run thanatos straight from the hub
-ollama run hf.co/FoolDev/Thanatos-27B:Q4_K_M
+ollama run hf.co/FoolDev/Thanatos-27B-Heretic:Q4_K_M
 # note: bundled Q4_K_M is still the legacy pre-heretic quant — heretic gguf rebundle pending
 ```
 
