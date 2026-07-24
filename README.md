@@ -24,17 +24,17 @@ fine-tuned llms, rust coding agents, and dotfiles that come up from bare metal �
 
 ```console
 foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6 heretic fine-tunes · uncensored
-Janus-35B-Heretic     lora moe   ~19 gb
-Thanatos-27B-Heretic  dense      ~17 gb
+Janus-35B-HERETIC     lora moe   ~19 gb
+Thanatos-27B-HERETIC  dense      ~17 gb
 ```
 
-**[Janus-35B-Heretic](https://huggingface.co/FoolDev/Janus-35B-Heretic)** · **[Thanatos-27B-Heretic](https://huggingface.co/FoolDev/Thanatos-27B-Heretic)**
+**[Janus-35B-HERETIC](https://huggingface.co/FoolDev/Janus-35B-HERETIC)** · **[Thanatos-27B-HERETIC](https://huggingface.co/FoolDev/Thanatos-27B-HERETIC)**
 
 ```sh
 # run janus straight from the hub
-ollama run hf.co/FoolDev/Janus-35B-Heretic:Q4_K_M
+ollama run hf.co/FoolDev/Janus-35B-HERETIC:Q4_K_M
 # run thanatos straight from the hub
-ollama run hf.co/FoolDev/Thanatos-27B-Heretic:Q4_K_M
+ollama run hf.co/FoolDev/Thanatos-27B-HERETIC:Q4_K_M
 # note: bundled Q4_K_M is still the legacy pre-heretic quant — heretic gguf rebundle pending
 ```
 
@@ -42,11 +42,12 @@ ollama run hf.co/FoolDev/Thanatos-27B-Heretic:Q4_K_M
 
 ```console
 foolish@arch ~ $ ls projects/
-teleia   grogu
+teleia   grogu   niri-dotfiles
 ```
 
 **[teleia](https://github.com/foolish-dev/teleia)** — rust tui coding agent
 **[grogu](https://github.com/foolish-dev/grogu)** — one palette synced across niri · kitty · vim · tmux
+**[niri-dotfiles](https://github.com/foolish-dev/niri-dotfiles)** — rust dotctl · the arch + niri desktop, from bare metal
 
 ---
 

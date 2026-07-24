@@ -27,7 +27,7 @@ const FALLBACK_FRONTMATTER: &str = "---\n\
     colorTo: purple\n\
     sdk: static\n\
     pinned: true\n\
-    short_description: agentic offsec · Janus 35B + Thanatos 27B · arch+niri\n\
+    short_description: agentic offsec · Janus + Thanatos HERETIC · arch+niri\n\
     ---\n";
 
 /// Flatten GitHub-only markup and absolutise relative asset refs so the README
@@ -216,7 +216,7 @@ mod tests {
         // BMC slug must keep its trailing 'm'; the coffee asset is absolutised.
         assert!(out.contains("buymeacoffee.com/cardoffoolm"));
         assert!(out.contains(&format!("{BASE}assets/coffee.svg")));
-        assert!(out.contains("ollama run hf.co/FoolDev/Janus-35B-Heretic:Q4_K_M"));
+        assert!(out.contains("ollama run hf.co/FoolDev/Janus-35B-HERETIC:Q4_K_M"));
     }
 
     #[test]
