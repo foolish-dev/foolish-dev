@@ -23,7 +23,7 @@ fine-tuned llms, rust coding agents, and dotfiles that come up from bare metal â
 ---
 
 ```console
-foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6 fine-tunes
+foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6 heretic fine-tunes Â· uncensored
 Janus-35B      lora moe   ~19 gb
 Thanatos-27B   dense      ~17 gb
 ```
