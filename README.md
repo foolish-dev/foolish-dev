@@ -35,7 +35,7 @@ Thanatos-27B-HERETIC  dense      ~17 gb
 ollama run hf.co/FoolDev/Janus-35B-HERETIC:Q4_K_M
 # run thanatos straight from the hub
 ollama run hf.co/FoolDev/Thanatos-27B-HERETIC:Q4_K_M
-# note: bundled Q4_K_M is still the legacy pre-heretic quant — heretic gguf rebundle pending
+# note: bundled Q4_K_M is the legacy pre-heretic quant (llmfan46-based); heretic GGUFs are the canonical ones now
 ```
 
 ---
