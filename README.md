@@ -75,6 +75,12 @@ foolish@arch ~ $ gh stats --theme tokyonight
 
 ---
 
+<p align="center">
+  <img alt="contribution snake" src="https://raw.githubusercontent.com/foolish-dev/foolish-dev/output/snake-dark.svg">
+</p>
+
+---
+
 ```console
 foolish@arch ~ $ links
 ```
