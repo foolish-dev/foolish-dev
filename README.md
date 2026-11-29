@@ -52,15 +52,26 @@ teleia   grogu   niri-dotfiles
 ---
 
 ```console
-foolish@arch ~ $ neofetch --stdout
+foolish@arch ~ $ fastfetch -l none
 os        arch linux · x86_64
 wm        niri · scrollable-tiling wayland
 shell     zsh
 editor    neovim
 mux       tmux
-theme     tokyo night + pywal + noctalia
+theme     tokyo night + grogu + noctalia
 agents    teleia · claude-code · hexstrike-ai
 ```
+
+---
+
+```console
+foolish@arch ~ $ gh stats --theme tokyonight
+```
+
+<p align="center">
+  <img height="165" alt="github stats" src="https://github-readme-stats.vercel.app/api?username=foolish-dev&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&theme=tokyonight">
+  <img height="165" alt="top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=foolish-dev&layout=compact&langs_count=8&hide_border=true&theme=tokyonight">
+</p>
 
 ---
 
