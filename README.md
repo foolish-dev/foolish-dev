@@ -64,12 +64,6 @@ agents    teleia · claude-code · hexstrike-ai
 
 ---
 
-<p align="center">
-  <img alt="github stats" src="assets/stats.svg">
-</p>
-
----
-
 ```console
 foolish@arch ~ $ links
 ```

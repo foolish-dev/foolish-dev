@@ -42,18 +42,3 @@ updates:
     ignore:
       - dependency-name: ureq
         update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: cargo
-    directory: /tools/stats-gen
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: deps
-    groups:
-      cargo:
-        patterns:
-          - "*"
-    # same reason as hf-sync: stats-gen is on ureq 2.x until a tested migration.
-    ignore:
-      - dependency-name: ureq
-        update-types: ["version-update:semver-major"]

@@ -34,7 +34,6 @@ jobs:
         tool:
           - banner-gen
           - hf-sync
-          - stats-gen
     defaults:
       run:
         working-directory: tools/${{ matrix.tool }}
