@@ -36,3 +36,9 @@ updates:
       cargo:
         patterns:
           - "*"
+    # ureq 3 reworked the request/response API (.set -> .header, Error::Status
+    # removed); migrating this HF-publishing tool to it is a deliberate, tested
+    # change, not an unattended bump. Stay on the maintained 2.x line.
+    ignore:
+      - dependency-name: ureq
+        update-types: ["version-update:semver-major"]
