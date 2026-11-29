@@ -39,7 +39,7 @@ const ROWS: &[Row] = &[
     },
     Row {
         key: "models",
-        val: "Janus-35B · Thanatos-27B",
+        val: "Janus-35B-HERETIC · Thanatos-27B-HERETIC",
     },
 ];
 
