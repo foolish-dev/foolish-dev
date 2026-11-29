@@ -12,3 +12,27 @@ updates:
       actions:
         patterns:
           - "*"
+
+  # The two self-contained Rust tools each carry their own Cargo.lock, so
+  # Dependabot needs one entry per crate dir. Grouped like the actions above.
+  - package-ecosystem: cargo
+    directory: /tools/banner-gen
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    groups:
+      cargo:
+        patterns:
+          - "*"
+
+  - package-ecosystem: cargo
+    directory: /tools/hf-sync
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    groups:
+      cargo:
+        patterns:
+          - "*"
