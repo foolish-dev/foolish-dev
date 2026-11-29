@@ -26,7 +26,7 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-dark.svg?color_snake=#7aa2f7&color_dots=#1a1b26,#3b4261,#41a6b5,#9ece6a,#e0af68
+            dist/snake-dark.svg?color_snake=#7aa2f7&color_dots=#1a1b26,#3b4261,#7dcfff,#9ece6a,#e0af68
 
       # Publish dist/ to the `output` branch (kept off main so the daily binary
       # churn never touches history the README/HF-sync watch).

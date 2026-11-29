@@ -69,8 +69,8 @@ foolish@arch ~ $ gh stats --theme tokyonight
 ```
 
 <p align="center">
-  <img height="165" alt="github stats" src="https://github-readme-stats.vercel.app/api?username=foolish-dev&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&theme=tokyonight">
-  <img height="165" alt="top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=foolish-dev&layout=compact&langs_count=8&hide_border=true&theme=tokyonight">
+  <img height="165" alt="github stats" src="https://github-readme-stats.vercel.app/api?username=foolish-dev&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=c0caf5&icon_color=9ece6a">
+  <img height="165" alt="top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=foolish-dev&layout=compact&langs_count=8&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=c0caf5">
 </p>
 
 ---
