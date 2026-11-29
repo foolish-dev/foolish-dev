@@ -31,7 +31,7 @@ const ROWS: &[Row] = &[
     },
     Row {
         key: "theme",
-        val: "tokyo night + pywal + noctalia",
+        val: "tokyo night + grogu + noctalia",
     },
     Row {
         key: "agents",

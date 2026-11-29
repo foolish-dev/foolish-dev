@@ -32,7 +32,7 @@
       </g>
       <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.87s" dur="0.45s" fill="freeze"/>
         <text x="324" y="138" font-size="13" font-weight="600" fill="#7dcfff">theme</text>
-        <text x="430" y="138" font-size="13" fill="#a9b1d6">tokyo night + pywal + noctalia</text>
+        <text x="430" y="138" font-size="13" fill="#a9b1d6">tokyo night + grogu + noctalia</text>
       </g>
       <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.00s" dur="0.45s" fill="freeze"/>
         <text x="324" y="158" font-size="13" font-weight="600" fill="#7dcfff">agents</text>
