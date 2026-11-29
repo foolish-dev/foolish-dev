@@ -23,8 +23,8 @@ fine-tuned llms, rust coding agents, and dotfiles that come up from bare metal �
 ---
 
 ```console
-foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6 heretic fine-tunes · uncensored
-Janus-35B-HERETIC     lora moe   ~19 gb
+foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6/3.8 heretic fine-tunes · uncensored
+Janus-35B-HERETIC     lora moe   ~21 gb
 Thanatos-27B-HERETIC  dense      ~17 gb
 ```
 
