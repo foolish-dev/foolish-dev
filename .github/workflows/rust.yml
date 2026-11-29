@@ -1,0 +1,56 @@
+name: Rust tools
+
+# fmt + clippy + test for the two self-contained tools under tools/. The HF
+# sync only *builds* hf-sync, and banner-gen is otherwise untouched by CI, so
+# this is what catches a bad edit (a broken sync, or a banner that no longer
+# matches its generator) before it ships.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - tools/**
+      - .github/workflows/rust.yml
+  pull_request:
+    paths:
+      - tools/**
+      - .github/workflows/rust.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # fmt/clippy/test on two tiny crates; cap well below the 6h default.
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        tool:
+          - banner-gen
+          - hf-sync
+    defaults:
+      run:
+        working-directory: tools/${{ matrix.tool }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # cargo is preinstalled on ubuntu-latest; just cache the registry + build.
+      - name: Cache cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/${{ matrix.tool }}/target
+          key: ${{ runner.os }}-cargo-${{ matrix.tool }}-${{ hashFiles(format('tools/{0}/Cargo.lock', matrix.tool)) }}
+          restore-keys: ${{ runner.os }}-cargo-${{ matrix.tool }}-
+
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
