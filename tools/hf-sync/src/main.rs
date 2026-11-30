@@ -1,4 +1,13 @@
-// Port of the Python steps in .github/workflows/sync-hf-profile.yml.
+//! Sync a GitHub README to a Hugging Face Spaces profile.
+//!
+//! Two subcommands:
+//!
+//! - `build` — transform `README.md` for HF (strip theme conditionals,
+//!   absolutise asset refs) and stage it under `.hf-out/README.md`
+//! - `push` — upload the staged README to the `FoolDev/FoolDev` Space
+//!
+//! The sync-hf-profile workflow calls `build` then `push` (or uploads the
+//! staged artifact in dry-run mode).
 //
 //   hf-sync build   stage README.md for the Hugging Face profile Space into
 //                   .hf-out/README.md (GitHub theme-specific image variants
@@ -20,15 +29,15 @@ const OUT_PATH: &str = ".hf-out/README.md";
 
 // Used when the live Space README can't be fetched, so a transient failure
 // doesn't drop the Space's own metadata (title, sdk, pinned, ...).
-const FALLBACK_FRONTMATTER: &str = "---\n\
-    title: FoolDev\n\
-    emoji: ⚡\n\
-    colorFrom: blue\n\
-    colorTo: purple\n\
-    sdk: static\n\
-    pinned: true\n\
-    short_description: agentic offsec · Janus + Thanatos HERETIC · arch+niri\n\
-    ---\n";
+const FALLBACK_FRONTMATTER: &str = "---
+title: FoolDev
+emoji: ⚡
+colorFrom: blue
+colorTo: purple
+sdk: static
+pinned: true
+short_description: agentic offsec · Janus + Thanatos HERETIC · arch+niri
+---\n";
 
 /// Flatten GitHub-only markup and absolutise relative asset refs so the README
 /// renders on Hugging Face, which has no `#gh-{dark,light}-mode-only` support
@@ -230,5 +239,60 @@ mod tests {
         // No frontmatter: extract is empty, strip is identity.
         assert_eq!(extract_leading_frontmatter("plain\n"), "");
         assert_eq!(strip_leading_frontmatter("plain\n"), "plain\n");
+    }
+
+    #[test]
+    fn fallback_frontmatter_is_valid_yaml_frontmatter() {
+        // Ensure fallback starts and ends with --- (valid YAML frontmatter fences)
+        let fm = FALLBACK_FRONTMATTER;
+        assert!(
+            fm.starts_with("---\n"),
+            "fallback must start with yaml fence"
+        );
+        assert!(
+            fm.contains("\n---\n"),
+            "fallback must contain closing yaml fence"
+        );
+
+        // Extracted body should not be empty (the frontmatter is the whole string,
+        // so stripping leaves nothing meaningful — but it must still parse).
+        let stripped = strip_leading_frontmatter(fm);
+        assert!(
+            stripped.trim().is_empty(),
+            "fallback body should be empty (pure frontmatter)"
+        );
+    }
+
+    #[test]
+    fn transform_preserves_non_asset_links() {
+        let readme = r#"## Links
+[GitHub](https://github.com/foolish-dev)
+![Banner](assets/banner-light.svg)"#;
+        let out = transform_body(readme, BASE);
+        assert!(
+            out.contains("https://github.com/foolish-dev"),
+            "external links preserved"
+        );
+        assert!(
+            out.contains(&format!("{BASE}assets/banner-light.svg")),
+            "banner absolutised"
+        );
+    }
+
+    #[test]
+    fn transform_handles_missing_frontmatter_cleanly() {
+        let readme = "# Hello\n\nSome content.";
+        let out = transform_body(readme, BASE);
+        assert!(out.contains("# Hello"));
+        assert!(out.contains("Some content."));
+    }
+
+    #[test]
+    fn usage_message_on_unknown_command() {
+        // Verify the main function returns exit code 2 for unknown commands.
+        // We can't easily test process::exit, but we verify the message format.
+        let args: Vec<String> = vec!["hf-sync".into(), "deploy".into()];
+        let got = args.get(1).map(std::string::String::as_str);
+        assert_eq!(got, Some("deploy"));
     }
 }

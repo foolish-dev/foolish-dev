@@ -33,21 +33,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # cargo is preinstalled on ubuntu-latest; just cache the registry + build.
+      # Cache cargo (now a single workspace Cargo.lock at root).
       - name: Cache cargo
         uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            tools/hf-sync/target
-          key: ${{ runner.os }}-cargo-hf-sync-${{ hashFiles('tools/hf-sync/Cargo.lock') }}
+            target/
+          key: ${{ runner.os }}-cargo-hf-sync-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-hf-sync-
 
       - name: Build staged README
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: cargo run --quiet --manifest-path tools/hf-sync/Cargo.toml -- build
+        run: cargo run -p hf-sync -- build
 
       - name: Upload staged README artifact (dry-run)
         if: env.DRY_RUN == 'true'
@@ -60,4 +60,4 @@ jobs:
         if: env.DRY_RUN != 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: cargo run --quiet --manifest-path tools/hf-sync/Cargo.toml -- push
+        run: cargo run -p hf-sync -- push

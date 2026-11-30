@@ -1,0 +1,27 @@
+[workspace]
+members = ["tools/banner-gen", "tools/hf-sync"]
+resolver = "2"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_precision_loss = "allow"
+fn_params_excessive_bools = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+needless_raw_string_hashes = "allow"
+return_self_not_must_use = "allow"
+too_many_lines = "allow"
+type_complexity = "allow"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true

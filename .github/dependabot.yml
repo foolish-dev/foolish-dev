@@ -6,17 +6,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
-    # Roll all github-actions bumps into a single weekly PR instead of one
-    # PR per action; keeps the queue tidy on a low-traffic profile repo.
     groups:
       actions:
         patterns:
           - "*"
 
-  # The two self-contained Rust tools each carry their own Cargo.lock, so
-  # Dependabot needs one entry per crate dir. Grouped like the actions above.
+  # Workspace-level Cargo.lock now covers both tools.
   - package-ecosystem: cargo
-    directory: /tools/banner-gen
+    directory: /
     schedule:
       interval: weekly
     commit-message:
@@ -32,13 +29,6 @@ updates:
       interval: weekly
     commit-message:
       prefix: deps
-    groups:
-      cargo:
-        patterns:
-          - "*"
-    # ureq 3 reworked the request/response API (.set -> .header, Error::Status
-    # removed); migrating this HF-publishing tool to it is a deliberate, tested
-    # change, not an unattended bump. Stay on the maintained 2.x line.
     ignore:
       - dependency-name: ureq
         update-types: ["version-update:semver-major"]

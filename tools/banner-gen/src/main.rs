@@ -1,12 +1,23 @@
+//! Generates the `assets/banner-light.svg` Tokyo Night neofetch banner.
+//!
+//! A self-contained arch-mountain mark in the left gutter and a
+//! neofetch readout on the right. The card paints its own background so it
+//! reads on both light and dark GitHub.
+
 use std::fmt::Write as _;
 use std::path::PathBuf;
 
 // A self-contained Tokyo Night neofetch card: an arch-mountain mark in the left
 // gutter and a neofetch readout on the right. The card paints its own background
 // so it reads on both light and dark GitHub.
-//
-// Row values are emitted into the SVG verbatim (no XML escaping). Keep every
-// key/value free of XML metacharacters (& < > ") and of `--`. Static data only.
+///
+/// This crate generates the `assets/banner-light.svg` banner from Rust. Run
+/// `cargo run --manifest-path tools/banner-gen/Cargo.toml` to regenerate.
+///
+/// Row values are emitted into the SVG verbatim (no XML escaping). Keep every
+/// key/value free of XML metacharacters (`&`, `<`, `>`, `"`) and of `--`. Static
+/// data only.
+#[derive(Debug)]
 struct Row {
     key: &'static str,
     val: &'static str,
@@ -209,5 +220,47 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn render_contains_svg_root() {
+        let svg = render();
+        assert!(
+            svg.starts_with("<svg"),
+            "rendered SVG should start with opening tag"
+        );
+        assert!(
+            svg.ends_with("</svg>\n"),
+            "rendered SVG should end with closing tag"
+        );
+    }
+
+    #[test]
+    fn rows_not_empty() {
+        assert!(
+            !ROWS.is_empty(),
+            "ROWS must not be empty for a meaningful banner"
+        );
+    }
+
+    #[test]
+    fn all_rows_have_nonempty_keys_and_vals() {
+        for (i, row) in ROWS.iter().enumerate() {
+            assert!(!row.key.is_empty(), "rows[{i}].key must not be empty");
+            assert!(!row.val.is_empty(), "rows[{i}].val must not be empty");
+        }
+    }
+
+    #[test]
+    fn render_has_glow_and_gradient_filters() {
+        let svg = render();
+        assert!(
+            svg.contains("<filter id=\"glow\""),
+            "SVG should have glow filter"
+        );
+        assert!(
+            svg.contains("<linearGradient id=\"mark\""),
+            "SVG should have mark gradient"
+        );
     }
 }
