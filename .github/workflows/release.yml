@@ -1,0 +1,78 @@
+name: Release
+
+# Build release binaries for banner-gen and hf-sync across platforms.
+# Triggered manually with a version input, or on tags matching v*.*.*.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 0.2.0)"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [banner-gen, hf-sync]
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: banner-gen
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build ${{ matrix.tool }}
+        run: |
+          cargo build --release -p ${{ matrix.tool }}
+          cp target/release/${{ matrix.tool }} target/release/${{ matrix.tool }}-${{ matrix.target }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.tool }}-${{ matrix.target }}
+          path: target/release/${{ matrix.tool }}-${{ matrix.target }}
+
+  bundle:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Determine version
+        run: |
+          if [[ -n "${{ github.event.inputs.version }}" ]]; then
+            echo "VER=${{ github.event.inputs.version }}" >> $GITHUB_ENV
+          elif [[ -n "${{ github.ref_name }}" ]]; then
+            echo "VER=${{ github.ref_name }}" >> $GITHUB_ENV
+          else
+            echo "VER=0.0.0-dev" >> $GITHUB_ENV
+          fi
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v7
+        with:
+          pattern: banner-gen-*
+          path: dist/
+
+      - name: Create release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$VER" dist/* \
+            --title "Release $VER" \
+            --notes "Auto-generated release binaries for $VER."
