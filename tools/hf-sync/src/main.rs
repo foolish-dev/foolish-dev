@@ -26,6 +26,7 @@ use std::{env, fs, process};
 const SPACE_REPO: &str = "FoolDev/FoolDev";
 const FRONTMATTER_URL: &str = "https://huggingface.co/spaces/FoolDev/FoolDev/raw/main/README.md";
 const OUT_PATH: &str = ".hf-out/README.md";
+const FM_PATH: &str = ".hf-out/frontmatter.bak";
 
 // Used when the live Space README can't be fetched, so a transient failure
 // doesn't drop the Space's own metadata (title, sdk, pinned, ...).
@@ -128,7 +129,11 @@ fn cmd_build() {
         }
     };
     let frontmatter = if frontmatter.is_empty() {
-        FALLBACK_FRONTMATTER.to_string()
+        // Try a previously bootstrapped snapshot before falling back.
+        match fs::read_to_string(FM_PATH) {
+            Ok(fm) if !fm.is_empty() => fm,
+            _ => FALLBACK_FRONTMATTER.to_string(),
+        }
     } else {
         frontmatter
     };
@@ -179,12 +184,27 @@ fn cmd_push() {
     }
 }
 
+/// Fetch live Space frontmatter and write it to `FM_PATH` so the offline
+/// fallback stays fresh. Dies on fetch failure since a stale file is fine.
+fn cmd_bootstrap() {
+    let token = env::var("HF_TOKEN").expect("HF_TOKEN required for bootstrap");
+    let fm = fetch_frontmatter(&token);
+    if fm.is_empty() {
+        eprintln!("hf-bootstrap: could not fetch live frontmatter");
+        process::exit(1);
+    }
+    fs::create_dir_all(".hf-out").expect("create .hf-out");
+    fs::write(FM_PATH, &fm).expect("write frontmatter.bak");
+    println!("hf-bootstrap: wrote {} bytes to {FM_PATH}", fm.len());
+}
+
 fn main() {
     match env::args().nth(1).as_deref() {
         Some("build") => cmd_build(),
         Some("push") => cmd_push(),
+        Some("bootstrap") => cmd_bootstrap(),
         other => {
-            eprintln!("usage: hf-sync <build|push> (got {other:?})");
+            eprintln!("usage: hf-sync <build|push|bootstrap> (got {other:?})");
             process::exit(2);
         }
     }

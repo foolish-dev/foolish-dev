@@ -11,12 +11,10 @@ on:
     paths:
       - '**'
       - '!**/*.md'
-      - '!assets/**'
   pull_request:
     paths:
       - '**'
       - '!**/*.md'
-      - '!assets/**'
 
 permissions:
   contents: read

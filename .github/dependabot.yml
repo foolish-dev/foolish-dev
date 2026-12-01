@@ -11,7 +11,7 @@ updates:
         patterns:
           - "*"
 
-  # Workspace-level Cargo.lock now covers both tools.
+  # Workspace-level Cargo.lock covers both tools in one pass.
   - package-ecosystem: cargo
     directory: /
     schedule:
@@ -22,13 +22,6 @@ updates:
       cargo:
         patterns:
           - "*"
-
-  - package-ecosystem: cargo
-    directory: /tools/hf-sync
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: deps
     ignore:
       - dependency-name: ureq
         update-types: ["version-update:semver-major"]
