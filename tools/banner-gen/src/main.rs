@@ -1,186 +1,170 @@
-//! Generates the `assets/banner-light.svg` Tokyo Night neofetch banner.
+//! Generates the `assets/banner-light.svg` profile banner.
 //!
-//! A self-contained arch-mountain mark in the left gutter and a
-//! neofetch readout on the right. The card paints its own background so it
-//! reads on both light and dark GitHub.
+//! The crimson "sigil" card shared by every foolish-dev repo banner: a fool's
+//! cap (tarot 0) inside a thorned halo, inverted triangle and hairline, then a
+//! spaced wordmark and two tagline rows. The card paints its own near-black
+//! background so it reads on both light and dark GitHub.
+//!
+//! Run `cargo run --manifest-path tools/banner-gen/Cargo.toml` to regenerate.
+//! Every text constant is emitted verbatim (no XML escaping): keep them free of
+//! XML metacharacters (`&`, `<`, `>`, `"`) and of `--`. Static data only.
 
 use std::fmt::Write as _;
 use std::path::PathBuf;
 
-// A self-contained Tokyo Night neofetch card: an arch-mountain mark in the left
-// gutter and a neofetch readout on the right. The card paints its own background
-// so it reads on both light and dark GitHub.
-///
-/// This crate generates the `assets/banner-light.svg` banner from Rust. Run
-/// `cargo run --manifest-path tools/banner-gen/Cargo.toml` to regenerate.
-///
-/// Row values are emitted into the SVG verbatim (no XML escaping). Keep every
-/// key/value free of XML metacharacters (`&`, `<`, `>`, `"`) and of `--`. Static
-/// data only.
-#[derive(Debug)]
-struct Row {
-    key: &'static str,
-    val: &'static str,
+const W: f64 = 1200.0;
+const H: f64 = 360.0;
+
+const BG: &str = "#0b0a0c";
+const BONE: &str = "#ece6da";
+const CRIM: &str = "#b01624";
+const CRIM2: &str = "#d61f35";
+const MUTED: &str = "#8d8a93";
+const DIM: &str = "#5d5a63";
+const FACE: &str = "#141217";
+const FONT: &str = "JetBrains Mono, JetBrainsMono Nerd Font, DejaVu Sans Mono, monospace";
+
+const WORD: &str = "FOOLISH";
+const ACCENT: &str = "-DEV";
+const LINE1: &str = "agents · models · dotfiles · offensive security";
+const LINE2: &str = "RUST  /  ARCH  /  NIRI  /  LOCAL LLMS";
+
+/// The fool's cap, drawn in the 512x512 mark space the frame is built around.
+fn mark() -> String {
+    format!(
+        r##"<g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M168 330 C150 260 132 210 108 168 C168 196 206 246 226 318 Z" fill="{FACE}" stroke="{BONE}" stroke-width="7"/>
+  <path d="M344 330 C362 260 380 210 404 168 C344 196 306 246 286 318 Z" fill="{FACE}" stroke="{BONE}" stroke-width="7"/>
+  <path d="M206 322 C216 240 236 176 256 126 C276 176 296 240 306 322 Z" fill="{FACE}" stroke="{BONE}" stroke-width="7"/>
+  <path d="M156 318 Q256 352 356 318 L356 356 Q256 390 156 356 Z" fill="{BONE}"/>
+  <circle cx="106" cy="164" r="15" fill="{BONE}"/><circle cx="406" cy="164" r="15" fill="{BONE}"/>
+  <circle cx="256" cy="120" r="17" fill="{CRIM2}" filter="url(#eyeglow)"/><circle cx="256" cy="120" r="15" fill="{CRIM2}"/>
+  <text x="256" y="430" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="40" fill="{CRIM2}">0</text>
+</g>"##
+    )
 }
 
-const ROWS: &[Row] = &[
-    Row {
-        key: "os",
-        val: "arch linux · x86_64",
-    },
-    Row {
-        key: "wm",
-        val: "niri · scrollable-tiling wayland",
-    },
-    Row {
-        key: "shell",
-        val: "zsh",
-    },
-    Row {
-        key: "editor",
-        val: "neovim",
-    },
-    Row {
-        key: "theme",
-        val: "tokyo night + grogu + noctalia",
-    },
-    Row {
-        key: "agents",
-        val: "teleia · claude-code · hexstrike-ai",
-    },
-    Row {
-        key: "models",
-        val: "Janus-35B-HERETIC · Thanatos-27B-HERETIC",
-    },
-];
-
-// Tokyo Night accent dots, bottom-right — the maker's mark.
-const PALETTE: [&str; 6] = [
-    "#f7768e", "#e0af68", "#9ece6a", "#7dcfff", "#7aa2f7", "#bb9af7",
-];
-
-const ROW_KEY_X: u32 = 324;
-const ROW_VAL_X: u32 = 430;
-const ROW_Y0: u32 = 58;
-const ROW_STEP: u32 = 20;
+/// Halo (thorned), outer hairline ring, inverted triangle and vertical hairline.
+fn frame(cx: f64, cy: f64, r: f64) -> String {
+    let pts: Vec<String> = [210.0_f64, 330.0, 90.0]
+        .iter()
+        .map(|a| {
+            let (sin, cos) = a.to_radians().sin_cos();
+            format!("{:.1},{:.1}", cx + r * 0.93 * cos, cy + r * 0.93 * sin)
+        })
+        .collect();
+    let pts = pts.join(" ");
+    format!(
+        r##"<g fill="none">
+  <circle cx="{cx}" cy="{cy}" r="{:.1}" stroke="{CRIM}" stroke-opacity="0.22" stroke-width="{:.2}"/>
+  <circle cx="{cx}" cy="{cy}" r="{r:.1}" stroke="{CRIM2}" stroke-opacity="0.75" stroke-width="{:.2}" stroke-dasharray="{:.2} {:.2}"/>
+  <polygon points="{pts}" stroke="{CRIM2}" stroke-opacity="0.45" stroke-width="{:.2}"/>
+  <line x1="{cx}" y1="{:.1}" x2="{cx}" y2="{:.1}" stroke="{CRIM2}" stroke-opacity="0.35" stroke-width="{:.2}"/>
+</g>"##,
+        r * 1.08,
+        r * 0.008,
+        r * 0.03,
+        r * 0.012,
+        r * 0.06,
+        r * 0.01,
+        cy - r * 1.2,
+        cy + r * 1.2,
+        r * 0.008,
+    )
+}
 
 fn render() -> String {
-    let mut s = String::with_capacity(4096);
+    let mut s = String::with_capacity(8192);
     let w = &mut s;
+    let n = (WORD.chars().count() + ACCENT.chars().count()) as f64;
+    let fs = f64::min(104.0, (W - 460.0) / (0.82 * n));
+    let ls = fs * 0.21;
+    let scale = 0.62;
+    let (mx, my) = (190.0, H / 2.0);
 
     writeln!(
         w,
-        r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" role="img" aria-label="foolish-dev — a neofetch card on arch + niri + tokyo night">"##
-    )
-    .unwrap();
-
-    // defs: mark gradient, rounded-card clip, and a soft glow.
-    writeln!(w, "  <defs>").unwrap();
-    writeln!(
-        w,
-        r##"    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7aa2f7"/><stop offset="100%" stop-color="#bb9af7"/></linearGradient>"##
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="foolish-dev: agents, models, dotfiles and offensive security">"##
     )
     .unwrap();
     writeln!(
         w,
-        r##"    <clipPath id="card"><rect x="0" y="0" width="900" height="210" rx="12"/></clipPath>"##
+        r##"<defs>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="{CRIM}" stop-opacity="0.38"/>
+    <stop offset="1" stop-color="{CRIM}" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
+  </filter>
+  <filter id="eyeglow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter>
+  <clipPath id="card"><rect x="2" y="2" width="{}" height="{}" rx="20"/></clipPath>
+</defs>"##,
+        W - 4.0,
+        H - 4.0
+    )
+    .unwrap();
+    writeln!(w, r##"<g clip-path="url(#card)">"##).unwrap();
+    writeln!(
+        w,
+        r##"<rect x="2" y="2" width="{}" height="{}" rx="20" fill="{BG}"/>"##,
+        W - 4.0,
+        H - 4.0
     )
     .unwrap();
     writeln!(
         w,
-        r##"    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>"##
-    )
-    .unwrap();
-    writeln!(w, "  </defs>").unwrap();
-
-    // dark card, clipped to rounded corners.
-    writeln!(w, r##"  <g clip-path="url(#card)">"##).unwrap();
-    writeln!(
-        w,
-        r##"    <rect x="0" y="0" width="900" height="210" fill="#1a1b26"/>"##
-    )
-    .unwrap();
-
-    // everything textual shares the mono stack.
-    writeln!(
-        w,
-        r##"    <g font-family="ui-monospace, 'JetBrains Mono', 'Fira Code', monospace">"##
-    )
-    .unwrap();
-
-    // left gutter: arch-mountain mark (two nested outlines) + caption.
-    writeln!(w, r##"      <g filter="url(#glow)" fill="none" stroke="url(#mark)" stroke-width="2" stroke-linejoin="round">"##).unwrap();
-    writeln!(w, r##"        <polygon points="150,36 98,146 202,146"/>"##).unwrap();
-    writeln!(w, r##"        <polygon points="150,74 126,146 174,146"/>"##).unwrap();
-    writeln!(w, "      </g>").unwrap();
-    writeln!(
-        w,
-        r##"      <text x="150" y="172" text-anchor="middle" font-size="11" fill="#565f89">/* arch · niri */</text>"##
+        r##"<ellipse cx="{mx}" cy="{my}" rx="260" ry="220" fill="url(#glow)"/>"##
     )
     .unwrap();
     writeln!(
         w,
-        r##"      <line x1="300" y1="16" x2="300" y2="176" stroke="#414868" stroke-width="1"/>"##
+        r##"<polygon points="{},{:.1} {:.1},{:.1} {},{:.1}" fill="none" stroke="{CRIM2}" stroke-opacity="0.07" stroke-width="1.5"/>"##,
+        W - 40.0,
+        H * 0.12,
+        W * 0.62,
+        H * 0.92,
+        W - 40.0,
+        H * 0.92
     )
     .unwrap();
-
-    // right content: the live prompt, glowing to match the mark.
     writeln!(
         w,
-        r##"      <text x="{ROW_KEY_X}" y="32" font-size="14" xml:space="preserve" filter="url(#glow)"><tspan fill="#9ece6a" font-weight="600">foolish@arch</tspan><tspan fill="#7aa2f7">:~</tspan><tspan fill="#bb9af7">$</tspan><tspan fill="#c0caf5"> neofetch</tspan></text>"##
+        r##"<g transform="translate({:.2},{:.2}) scale({scale})">{}{}</g>"##,
+        mx - 256.0 * scale,
+        my - 256.0 * scale,
+        frame(256.0, 256.0, 196.0),
+        mark()
     )
     .unwrap();
-
-    // neofetch rows.
-    for (i, row) in ROWS.iter().enumerate() {
-        let y = ROW_Y0 + i as u32 * ROW_STEP;
-        // each row fades in on load, like neofetch printing line by line.
-        let begin = format!("{:.2}", 0.35 + i as f64 * 0.13);
-        writeln!(
-            w,
-            r##"      <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{begin}s" dur="0.45s" fill="freeze"/>"##
-        )
-        .unwrap();
-        writeln!(
-            w,
-            r##"        <text x="{ROW_KEY_X}" y="{y}" font-size="13" font-weight="600" fill="#7dcfff">{}</text>"##,
-            row.key
-        )
-        .unwrap();
-        writeln!(
-            w,
-            r##"        <text x="{ROW_VAL_X}" y="{y}" font-size="13" fill="#a9b1d6">{}</text>"##,
-            row.val
-        )
-        .unwrap();
-        writeln!(w, "      </g>").unwrap();
-    }
-
-    // block cursor: appears once the readout has printed, then blinks.
-    let cursor_y = ROW_Y0 + (ROWS.len() as u32 - 1) * ROW_STEP;
     writeln!(
         w,
-        r##"      <rect x="628" y="{}" width="9" height="14" fill="#c0caf5" opacity="0"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" begin="1.5s" repeatCount="indefinite"/></rect>"##,
-        cursor_y - 11
+        r##"<line x1="372" y1="70" x2="372" y2="{}" stroke="{CRIM2}" stroke-opacity="0.6" stroke-width="1.5"/>
+<circle cx="372" cy="70" r="3" fill="{CRIM2}"/><circle cx="372" cy="{}" r="3" fill="{CRIM2}"/>"##,
+        H - 70.0,
+        H - 70.0
     )
     .unwrap();
-
-    writeln!(w, "    </g>").unwrap();
-
-    // palette dots, bottom-right — a slow staggered shimmer.
-    for (i, color) in PALETTE.iter().enumerate() {
-        let cx = 792 + i as u32 * 14;
-        let begin = format!("{:.1}", i as f64 * 0.2);
-        writeln!(
-            w,
-            r##"    <circle cx="{cx}" cy="184" r="4" fill="{color}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" begin="{begin}s" repeatCount="indefinite"/></circle>"##
-        )
-        .unwrap();
-    }
-
-    writeln!(w, "  </g>").unwrap();
-    writeln!(w, "</svg>").unwrap();
-
+    writeln!(
+        w,
+        r##"<text xml:space="preserve" x="408" y="186" font-family="{FONT}" font-weight="800" font-size="{fs:.1}" letter-spacing="{ls:.1}" fill="{BONE}">{WORD}<tspan fill="{CRIM2}">{ACCENT}</tspan></text>
+<text x="412" y="238" font-family="{FONT}" font-size="22" letter-spacing="3" fill="{MUTED}">{LINE1}</text>
+<text x="412" y="276" font-family="{FONT}" font-size="16" letter-spacing="4" fill="{DIM}">{LINE2}</text>"##
+    )
+    .unwrap();
+    writeln!(
+        w,
+        r##"<rect x="2" y="2" width="{}" height="{}" rx="20" filter="url(#grain)"/>
+</g>
+<rect x="2.75" y="2.75" width="{}" height="{}" rx="19.25" fill="none" stroke="{CRIM}" stroke-opacity="0.35" stroke-width="1.5"/>
+</svg>"##,
+        W - 4.0,
+        H - 4.0,
+        W - 5.5,
+        H - 5.5
+    )
+    .unwrap();
     s
 }
 
@@ -211,14 +195,12 @@ mod tests {
     }
 
     #[test]
-    fn rows_have_no_xml_metacharacters() {
-        for row in ROWS {
-            for text in [row.key, row.val] {
-                assert!(
-                    !text.contains(['&', '<', '>', '"']) && !text.contains("--"),
-                    "row text must stay XML-safe: {text:?}"
-                );
-            }
+    fn text_has_no_xml_metacharacters() {
+        for text in [WORD, ACCENT, LINE1, LINE2] {
+            assert!(
+                !text.contains(['&', '<', '>', '"']) && !text.contains("--"),
+                "banner text must stay XML-safe: {text:?}"
+            );
         }
     }
 
@@ -236,31 +218,18 @@ mod tests {
     }
 
     #[test]
-    fn rows_not_empty() {
-        assert!(
-            !ROWS.is_empty(),
-            "ROWS must not be empty for a meaningful banner"
-        );
+    fn wordmark_fits_the_card() {
+        // width ~= chars * (0.6em advance + 0.21em spacing); must clear the right edge.
+        let n = (WORD.chars().count() + ACCENT.chars().count()) as f64;
+        let fs = f64::min(104.0, (W - 460.0) / (0.82 * n));
+        assert!(408.0 + n * fs * 0.82 <= W - 40.0);
     }
 
     #[test]
-    fn all_rows_have_nonempty_keys_and_vals() {
-        for (i, row) in ROWS.iter().enumerate() {
-            assert!(!row.key.is_empty(), "rows[{i}].key must not be empty");
-            assert!(!row.val.is_empty(), "rows[{i}].val must not be empty");
-        }
-    }
-
-    #[test]
-    fn render_has_glow_and_gradient_filters() {
+    fn render_has_glow_grain_and_card_clip() {
         let svg = render();
-        assert!(
-            svg.contains("<filter id=\"glow\""),
-            "SVG should have glow filter"
-        );
-        assert!(
-            svg.contains("<linearGradient id=\"mark\""),
-            "SVG should have mark gradient"
-        );
+        assert!(svg.contains("<radialGradient id=\"glow\""));
+        assert!(svg.contains("<filter id=\"grain\""));
+        assert!(svg.contains("clip-path=\"url(#card)\""));
     }
 }
