@@ -1,9 +1,9 @@
 name: Rust tools
 
 # fmt + clippy + test across the workspace. The HF sync only *builds*
-hf-sync, and banner-gen is otherwise untouched by CI, so this is what
-catches a bad edit (a broken sync, or a banner that no longer matches
-its generator) before it ships.
+# hf-sync, and banner-gen is otherwise untouched by CI, so this is what
+# catches a bad edit (a broken sync, or a banner that no longer matches
+# its generator) before it ships.
 on:
   push:
     branches:
