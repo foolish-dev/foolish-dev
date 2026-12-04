@@ -15,13 +15,26 @@ Rust tools, local LLMs and an Arch desktop that rebuilds from bare metal. Most o
 
 ## Projects
 
+### Local LLMs & agents
+
 | Repo | What it is |
 | --- | --- |
-| [teleia](https://github.com/foolish-dev/teleia) | Minimal terminal coding agent in Rust. Chats over Ollama or cloud endpoints, runs built-in and MCP tools, keeps sessions in SQLite. |
+| [teleia](https://github.com/foolish-dev/teleia) | Minimal terminal coding agent in Rust. Chats over ogre or cloud endpoints, runs built-in and MCP tools, keeps sessions in SQLite. |
+| [ogre](https://github.com/foolish-dev/ogre) | Lean Ollama-compatible local LLM server in Rust that drives llama.cpp's `llama-server`. |
+| [scythe](https://github.com/foolish-dev/scythe) | Offensive-security automation server and MCP client in Rust; a rewrite of the HexStrike AI core. |
+| [monk](https://github.com/foolish-dev/monk) | Training-free LLM modification (abliteration) — remove censorship, slop and sycophancy. A distilled fork of [p-e-w/heretic](https://github.com/p-e-w/heretic). |
+
+### Desktop & theming
+
+| Repo | What it is |
+| --- | --- |
 | [thanatos-linux](https://github.com/foolish-dev/thanatos-linux) | Niri + Noctalia dotfiles for Arch and CachyOS, installed and deployed by `dotctl` (Rust). |
 | [grogu](https://github.com/foolish-dev/grogu) | Paints one palette, from a theme or the current wallpaper, across the shell, compositor, terminals, editors, login screen and ASUS keyboard. |
-| [scythe](https://github.com/foolish-dev/scythe) | Offensive-security automation server and MCP client in Rust; a rewrite of the HexStrike AI core. |
-| [ogre](https://github.com/foolish-dev/ogre) | Lean Ollama-compatible local LLM server in Rust that drives llama.cpp's `llama-server`. |
+
+### ASUS ROG Flow Z13
+
+| Repo | What it is |
+| --- | --- |
 | [armoury-crate-linux](https://github.com/foolish-dev/armoury-crate-linux) | Terminal app for the ROG Flow Z13 on Linux: power profiles, battery limit, fans, lighting and Ollama settings, through `z13ctl`. |
 
 ## Models
