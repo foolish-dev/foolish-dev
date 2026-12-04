@@ -2,14 +2,14 @@
 
 <a href="https://buymeacoffee.com/cardoffoolm"><img src="assets/coffee.svg" width="160" alt="buy me a coffee — support foolish-dev"></a>
 
-![arch](https://img.shields.io/badge/arch-1a1b26?style=flat-square&logo=archlinux&logoColor=7dcfff)
-![niri](https://img.shields.io/badge/niri-1a1b26?style=flat-square&logo=wayland&logoColor=7aa2f7)
-![zsh](https://img.shields.io/badge/zsh-1a1b26?style=flat-square&logo=zsh&logoColor=9ece6a)
-![nvim](https://img.shields.io/badge/nvim-1a1b26?style=flat-square&logo=neovim&logoColor=9ece6a)
-![tmux](https://img.shields.io/badge/tmux-1a1b26?style=flat-square&logo=tmux&logoColor=73daca)
-![rust](https://img.shields.io/badge/rust-1a1b26?style=flat-square&logo=rust&logoColor=e0af68)
-![ollama](https://img.shields.io/badge/ollama-1a1b26?style=flat-square&logo=ollama&logoColor=c0caf5)
-![hugging face](https://img.shields.io/badge/hugging%20face-1a1b26?style=flat-square&logo=huggingface&logoColor=e0af68)
+![arch](https://img.shields.io/badge/arch-0b0a0c?style=flat-square&logo=archlinux&logoColor=ece6da)
+![niri](https://img.shields.io/badge/niri-0b0a0c?style=flat-square&logo=wayland&logoColor=ece6da)
+![zsh](https://img.shields.io/badge/zsh-0b0a0c?style=flat-square&logo=zsh&logoColor=d61f35)
+![nvim](https://img.shields.io/badge/nvim-0b0a0c?style=flat-square&logo=neovim&logoColor=d61f35)
+![tmux](https://img.shields.io/badge/tmux-0b0a0c?style=flat-square&logo=tmux&logoColor=ece6da)
+![rust](https://img.shields.io/badge/rust-0b0a0c?style=flat-square&logo=rust&logoColor=d61f35)
+![ollama](https://img.shields.io/badge/ollama-0b0a0c?style=flat-square&logo=ollama&logoColor=ece6da)
+![hugging face](https://img.shields.io/badge/hugging%20face-0b0a0c?style=flat-square&logo=huggingface&logoColor=d61f35)
 
 Rust tools, local LLMs and an Arch desktop that rebuilds from bare metal. Most of it runs on an ASUS ROG Flow Z13.
 
