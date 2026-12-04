@@ -1,6 +1,6 @@
-[![foolish-dev — a themed terminal session on arch + niri + tokyo night](assets/banner-light.svg)](https://github.com/foolish-dev)
+[![foolish-dev: agents, models, dotfiles, offensive security](assets/banner-light.svg)](https://github.com/foolish-dev)
 
-<a href="https://buymeacoffee.com/cardoffoolm"><img src="assets/coffee.svg" width="160" alt="buy me a coffee — support foolish-dev's work on agents, models, and dotfiles"></a>
+<a href="https://buymeacoffee.com/cardoffoolm"><img src="assets/coffee.svg" width="160" alt="buy me a coffee — support foolish-dev"></a>
 
 ![arch](https://img.shields.io/badge/arch-1a1b26?style=flat-square&logo=archlinux&logoColor=7dcfff)
 ![niri](https://img.shields.io/badge/niri-1a1b26?style=flat-square&logo=wayland&logoColor=7aa2f7)
@@ -11,61 +11,33 @@
 ![ollama](https://img.shields.io/badge/ollama-1a1b26?style=flat-square&logo=ollama&logoColor=c0caf5)
 ![hugging face](https://img.shields.io/badge/hugging%20face-1a1b26?style=flat-square&logo=huggingface&logoColor=e0af68)
 
-```console
-foolish@arch ~ $ whoami
-foolish-dev  ·  FoolDev @ hugging face
-foolish@arch ~ $ cat .plan
-// build small models, sharp tools, and a desktop i can rebuild from scratch.
-```
+Rust tools, local LLMs and an Arch desktop that rebuilds from bare metal. Most of it runs on an ASUS ROG Flow Z13.
 
-fine-tuned llms, rust coding agents, and dotfiles that come up from bare metal — all on arch + niri + tokyo night. lowercase, terminal-native, no corporate voice.
+## Projects
 
----
+| Repo | What it is |
+| --- | --- |
+| [teleia](https://github.com/foolish-dev/teleia) | Minimal terminal coding agent in Rust. Chats over Ollama or cloud endpoints, runs built-in and MCP tools, keeps sessions in SQLite. |
+| [thanatos-linux](https://github.com/foolish-dev/thanatos-linux) | Niri + Noctalia dotfiles for Arch and CachyOS, installed and deployed by `dotctl` (Rust). |
+| [grogu](https://github.com/foolish-dev/grogu) | Paints one palette, from a theme or the current wallpaper, across the shell, compositor, terminals, editors, login screen and ASUS keyboard. |
+| [scythe](https://github.com/foolish-dev/scythe) | Offensive-security automation server and MCP client in Rust; a rewrite of the HexStrike AI core. |
+| [ogre](https://github.com/foolish-dev/ogre) | Lean Ollama-compatible local LLM server in Rust that drives llama.cpp's `llama-server`. |
+| [armoury-crate-linux](https://github.com/foolish-dev/armoury-crate-linux) | Terminal app for the ROG Flow Z13 on Linux: power profiles, battery limit, fans, lighting and Ollama settings, through `z13ctl`. |
 
-```console
-foolish@arch ~ $ hf ls FoolDev/   # qwen 3.6/3.8 heretic fine-tunes · uncensored
-Janus-35B-HERETIC     lora moe   ~21 gb
-Thanatos-27B-HERETIC  dense      ~17 gb
-```
+## Models
 
-**[Janus-35B-HERETIC](https://huggingface.co/FoolDev/Janus-35B-HERETIC)** · **[Thanatos-27B-HERETIC](https://huggingface.co/FoolDev/Thanatos-27B-HERETIC)**
+Uncensored Qwen fine-tunes on Hugging Face, published as Q4_K_M GGUF with a vision projector.
+
+| Model | Base | Q4_K_M |
+| --- | --- | --- |
+| [Janus-35B-HERETIC](https://huggingface.co/FoolDev/Janus-35B-HERETIC) | Qwen 3.6 35B-A3B (MoE) | 21.2 GB |
+| [Thanatos-27B-HERETIC](https://huggingface.co/FoolDev/Thanatos-27B-HERETIC) | Qwen 3.8 27B (dense) | 16.8 GB |
 
 ```sh
-# run janus straight from the hub
 ollama run hf.co/FoolDev/Janus-35B-HERETIC:Q4_K_M
-# run thanatos straight from the hub
 ollama run hf.co/FoolDev/Thanatos-27B-HERETIC:Q4_K_M
-# note: bundled Q4_K_M is the legacy pre-heretic quant (llmfan46-based); heretic GGUFs are the canonical ones now
 ```
 
----
+## Links
 
-```console
-foolish@arch ~ $ ls projects/
-teleia   grogu   niri-dotfiles
-```
-
-**[teleia](https://github.com/foolish-dev/teleia)** — rust tui coding agent
-**[grogu](https://github.com/foolish-dev/grogu)** — one palette synced across niri · kitty · vim · tmux
-**[niri-dotfiles](https://github.com/foolish-dev/niri-dotfiles)** — rust dotctl · the arch + niri desktop, from bare metal
-
----
-
-```console
-foolish@arch ~ $ fastfetch -l none
-os        arch linux · x86_64
-wm        niri · scrollable-tiling wayland
-shell     zsh
-editor    neovim
-mux       tmux
-theme     tokyo night + grogu + noctalia
-agents    teleia · claude-code · hexstrike-ai
-```
-
----
-
-```console
-foolish@arch ~ $ links
-```
-
-[github.com/foolish-dev](https://github.com/foolish-dev) · [huggingface.co/FoolDev](https://huggingface.co/FoolDev) · [cardoffools@gmail.com](mailto:cardoffools@gmail.com)
+[github.com/foolish-dev](https://github.com/foolish-dev) · [huggingface.co/FoolDev](https://huggingface.co/FoolDev)
