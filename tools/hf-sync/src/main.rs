@@ -31,12 +31,12 @@ const OUT_PATH: &str = ".hf-out/README.md";
 // doesn't drop the Space's own metadata (title, sdk, pinned, ...).
 const FALLBACK_FRONTMATTER: &str = "---
 title: FoolDev
-emoji: ⚡
-colorFrom: blue
-colorTo: purple
+emoji: 🃏
+colorFrom: red
+colorTo: gray
 sdk: static
 pinned: true
-short_description: agentic offsec · Janus + Thanatos HERETIC · arch+niri
+short_description: small llms · rust coding agents · arch + niri
 ---\n";
 
 /// Flatten GitHub-only markup and absolutise relative asset refs so the README
