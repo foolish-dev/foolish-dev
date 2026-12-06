@@ -45,10 +45,12 @@ Uncensored Qwen fine-tunes on Hugging Face, published as Q4_K_M GGUF with a visi
 | --- | --- | --- |
 | [Janus-35B-HERETIC](https://huggingface.co/FoolDev/Janus-35B-HERETIC) | Qwen 3.6 35B-A3B (MoE) | 21.2 GB |
 | [Thanatos-27B-HERETIC](https://huggingface.co/FoolDev/Thanatos-27B-HERETIC) | Qwen 3.8 27B (dense) | 16.8 GB |
+| [Legion-35B-A3B-MONK](https://huggingface.co/FoolDev/Legion-35B-A3B-MONK) | Qwen4 35B-A3B (MoE) | 35.5 GB |
 
 ```sh
 ollama run hf.co/FoolDev/Janus-35B-HERETIC:Q4_K_M
 ollama run hf.co/FoolDev/Thanatos-27B-HERETIC:Q4_K_M
+ollama run hf.co/FoolDev/Legion-35B-A3B-MONK:Q4_K_M
 ```
 
 ## Links
