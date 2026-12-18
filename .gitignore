@@ -1,4 +1,3 @@
-/tools/banner-gen/target/
-/tools/hf-sync/target/
+/target/
 /.hf-out/
 *.bak*
