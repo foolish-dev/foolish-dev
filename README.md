@@ -22,7 +22,7 @@ Rust tools, local LLMs and an Arch desktop that rebuilds from bare metal. Most o
 | [teleia](https://github.com/foolish-dev/teleia) | Minimal terminal coding agent in Rust. Chats over ogre or cloud endpoints, runs built-in and MCP tools, keeps sessions in SQLite. |
 | [ogre](https://github.com/foolish-dev/ogre) | Lean Ollama-compatible local LLM server in Rust that drives llama.cpp's `llama-server`. |
 | [scythe](https://github.com/foolish-dev/scythe) | Offensive-security automation server and MCP client in Rust; a rewrite of the HexStrike AI core. |
-| [monk](https://github.com/foolish-dev/monk) | Training-free LLM modification (abliteration) — remove censorship, slop and sycophancy. A distilled fork of [p-e-w/heretic](https://github.com/p-e-w/heretic). |
+| [monk](https://github.com/foolish-dev/monk) | Training-free LLM modification (abliteration) — remove censorship from Qwen3, Llama and (experimental) Qwen4 models. A distilled fork of [p-e-w/heretic](https://github.com/p-e-w/heretic). |
 
 ### Desktop & theming
 
@@ -39,7 +39,7 @@ Rust tools, local LLMs and an Arch desktop that rebuilds from bare metal. Most o
 
 ## Models
 
-Uncensored Qwen fine-tunes on Hugging Face, published as Q4_K_M GGUF with a vision projector.
+Uncensored Qwen fine-tunes on Hugging Face, published as Q4_K_M GGUF. Janus and Thanatos also ship a vision projector; Legion's GGUF is text-only.
 
 | Model | Base | Q4_K_M |
 | --- | --- | --- |
