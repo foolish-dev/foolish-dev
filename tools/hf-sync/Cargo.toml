@@ -7,7 +7,7 @@ edition = "2021"
 regex = "1"
 ureq = "2"
 serde_json = "1"
-base64 = "0.22"
+base64 = "0.23"
 
 [lints]
 workspace = true
