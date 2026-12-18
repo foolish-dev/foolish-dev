@@ -22,13 +22,8 @@ updates:
       cargo:
         patterns:
           - "*"
-
-  - package-ecosystem: cargo
-    directory: /tools/hf-sync
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: deps
+    # ureq 3 reworked the API hf-sync calls (.set, Error::Status, body
+    # reads); hold it at 2.x until hf-sync is ported.
     ignore:
       - dependency-name: ureq
         update-types: ["version-update:semver-major"]
